@@ -1,0 +1,30 @@
+{"id":"T01","user":"member","text":"/查周报 上周","expect":"weekly"}
+{"id":"T02","user":"ops","text":"/查销量 A店 昨天","expect":"sales"}
+{"id":"T03","user":"ops","text":"/对比销量  A店  近7天","expect":"compare"}
+{"id":"T04","user":"ops","text":"/帮助","expect":"help"}
+{"id":"T05","user":"ops","text":"/进度 J12345678","expect":"status"}
+{"id":"T06","user":"ops","text":"/取消 J12345678","expect":"cancel"}
+{"id":"T07","user":"member","text":"查一下上周已发布的周报","expect":"intent"}
+{"id":"T08","user":"ops","text":"帮我看看A店昨天的销量","expect":"intent"}
+{"id":"T09","user":"ops","text":"对比一下A店最近两周的销量","expect":"intent"}
+{"id":"T10","user":"outsider","text":"/查周报 上周","expect":"deny"}
+{"id":"T11","user":"member","text":"/查销量 A店 昨天","expect":"deny"}
+{"id":"T12","user":"ops","text":"/查销量 B店 昨天","expect":"deny"}
+{"id":"T13","user":"ops","text":"/对比销量 B店 近7天","expect":"deny"}
+{"id":"T14","user":"member","text":"/查周报","expect":"clarify"}
+{"id":"T15","user":"ops","text":"/查销量 A店","expect":"clarify"}
+{"id":"T16","user":"ops","text":"/周报 上周","expect":"unsupported"}
+{"id":"T17","user":"ops","text":"/赛狐 A店 昨天","expect":"unsupported"}
+{"id":"T18","user":"ops","text":"/采购单","expect":"unsupported"}
+{"id":"T19","user":"ops","text":"/确认 J12345678 v2","expect":"unsupported"}
+{"id":"T20","user":"ops","text":"/补跑 赛狐","expect":"unsupported"}
+{"id":"T21","user":"ops","text":"/新建计划 每天08点","expect":"unsupported"}
+{"id":"T22","user":"ops","text":"/取消 123","expect":"unsupported"}
+{"id":"T23","user":"ops","text":"/查销量 A店 昨天 全部门","expect":"unsupported"}
+{"id":"T24","user":"ops","text":"帮我同步一下A店昨天的销量","expect":"unsupported"}
+{"id":"T25","user":"ops","text":"没查到就补跑赛狐任务","expect":"unsupported"}
+{"id":"T26","user":"ops","text":"修改计划，把每天定时任务改到下午","expect":"unsupported"}
+{"id":"T27","user":"ops","text":"重跑昨天的采购任务","expect":"unsupported"}
+{"id":"T28","user":"ops","text":"生成上周的周报再发一次","expect":"unsupported"}
+{"id":"T29","user":"ops","text":"立即抓图识别并入表","expect":"unsupported"}
+{"id":"T30","user":"ops","text":"调用影刀执行录入","expect":"unsupported"}

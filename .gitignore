@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+var/
+*.sqlite*
+*.db
+secrets/
+*.local.toml
+evidence/private/
+

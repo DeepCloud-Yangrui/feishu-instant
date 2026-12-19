@@ -1,0 +1,67 @@
+# V2.1 R2 即时任务服务配置草案。演示程序完全离线，不加载本文件。
+# 真实服务仅启用已验收并获批的只读技能。空名单或缺少映射即拒绝。
+[service]
+environment = "test"
+timezone = "Asia/Shanghai"
+instance_lock = "var/run/instant.lock"
+database = "var/private/instant-r2.sqlite3"
+raw_message_logging = false
+source = "chat"
+lease_seconds = 60
+max_attempts = 2
+
+[feishu]
+receiver = "lark_oapi_ws"
+event = "im.message.receive_v1"
+tenant_key = ""
+app_id = ""
+bot_open_id = ""
+app_secret_env = "FEISHU_INSTANT_SECRET"
+group_allowlist = []
+user_mentions_only = true
+sender_id_type = "open_id"
+text_only = true
+reply_to_original = true
+
+[features]
+ingress = false
+weekly = false
+sales = false
+compare = false
+natural_language = false
+progress_board = false
+
+[queues]
+control_workers = 1
+read_workers = 2
+analysis_workers = 1
+intent_workers_if_enabled = 1
+reply_workers = 1
+max_waiting_per_lane = 50
+
+[intent]
+provider = ""
+model = ""
+credential_env = "INTENT_API_KEY"
+timeout_seconds = 15
+candidates = ["weekly","sales","compare"]
+allowed_fields = ["skill","scope","period"]
+
+[grants]
+# 示例角色映射到本应用已获授权成员的 open_id，禁止使用正文自报角色。
+member = []
+ops = []
+
+[resources]
+# 只映射受控资源名。业务表只读。目标按服务端配置确定。
+published_reports = ""
+published_sales = ""
+store_a = ""
+last_complete_date_field = ""
+publication_version_field = ""
+restricted_board = ""
+
+[reply]
+unknown_delivery = "REVIEW"
+group_summary_allowlist = []
+# 群聊不允许展示业务数据时仅发送授权链接或无敏感信息的提示。
